@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Welcome to Greater Hurst Chapel AME Church - A welcoming community sharing God's love through worship, ministry, and prayer. Join our interactive 3D prayer wall and Sunday services." />
+  <meta name="keywords" content="church, worship, community, sermons, ministry, prayer wall, 3D prayer, Greater Hurst Chapel AME Church, Sunday service, Christian community" />
+  <title>Greater Hurst Chapel AME Church | Welcome Home</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      /* AME Denomination Colors */
+      --ame-red: #DC143C;
+      --ame-forest-green: #228B22;
+      --ame-black: #0B0B0B;
+      --ame-white: #FFFFFF;
+
+      /* Neutrals + surfaces */
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F6F7F8;
+      --text: #111827;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+
+      /* Brand roles */
+      --brand: var(--ame-red);            /* primary action */
+      --brand-2: var(--ame-forest-green); /* secondary action */
+      --ink: var(--ame-black);            /* dark sections */
+      --accent: #B8860B;                  /* optional gold accent */
+
+      /* Focus ring */
+      --focus: rgba(220, 20, 60, 0.35);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--brand); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .mobile-menu span {
+      width: 25px;
+      height: 3px;
+      background: var(--ink);
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color: var(--ink);
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(1200px 600px at 20% 20%, rgba(34,139,34,0.18), transparent 55%),
+        radial-gradient(1200px 600px at 80% 10%, rgba(220,20,60,0.18), transparent 55%),
+        linear-gradient(180deg, #FFFFFF 0%, #F7F7F7 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 80px;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease 0.2s;
+      animation-fill-mode: both;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: var(--brand);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 800;
+      transition: all 0.25s ease;
+      animation: fadeInUp 1s ease 0.4s;
+      animation-fill-mode: both;
+    }
+
+    .cta-button:hover {
+      background: #B0102F;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    /* Prayer Wall Section */
+    .prayer-wall-section {
+      background:
+        radial-gradient(1000px 500px at 20% 30%, rgba(220,20,60,0.20), transparent 55%),
+        radial-gradient(1000px 500px at 80% 70%, rgba(34,139,34,0.20), transparent 55%),
+        linear-gradient(180deg, #FFFFFF 0%, #F6F7F8 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prayer-wall-container {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      max-width: 1200px;
+      perspective: 1000px;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    .prayer-cards {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: float 25s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(50deg); }
+    }
+
+    .prayer-card {
+      position: absolute;
+      width: 260px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .prayer-card:hover {
+      transform: scale(1.05) translateZ(20px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.30);
+    }
+
+    /* Category mapping to AME palette */
+    .prayer-card.health { border-left: 5px solid var(--ame-red); }
+    .prayer-card.community { border-left: 5px solid var(--ame-forest-green); }
+    .prayer-card.family { border-left: 5px solid var(--ink); }
+    .prayer-card.praise { border-left: 5px solid var(--accent); }
+
+    .prayer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .prayer-category {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: white;
+      letter-spacing: 0.03em;
+    }
+
+    .health .prayer-category { background: var(--ame-red); }
+    .community .prayer-category { background: var(--ame-forest-green); }
+    .family .prayer-category { background: var(--ink); }
+    .praise .prayer-category { background: var(--accent); color: var(--ink); }
+
+    .prayer-date { font-size: 11px; color: var(--muted); }
+
+    .prayer-content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 15px;
+      max-height: 100px;
+      overflow: hidden;
+    }
+
+    .prayer-author { font-size: 12px; color: var(--muted); font-style: italic; }
+
+    .prayer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .pray-button {
+      background: linear-gradient(45deg, var(--brand), #B0102F);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-weight: 800;
+    }
+
+    .pray-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .pray-count { font-size: 12px; color: var(--muted); }
+
+    /* Prayer Wall Control Panel */
+    .prayer-control-panel {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      z-index: 100;
+      max-width: 280px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .prayer-control-panel h3 {
+      margin-bottom: 15px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .prayer-form-group { margin-bottom: 15px; }
+
+    .prayer-form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .prayer-form-group input,
+    .prayer-form-group select,
+    .prayer-form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .prayer-form-group input:focus,
+    .prayer-form-group select:focus,
+    .prayer-form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .submit-prayer-btn {
+      width: 100%;
+      background: linear-gradient(45deg, var(--brand), #B0102F);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .submit-prayer-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    /* Prayer Wall Particles */
+    .prayer-particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .prayer-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(17, 24, 39, 0.12);
+      border-radius: 50%;
+      animation: particle-float 15s infinite linear;
+    }
+
+    @keyframes particle-float {
+      0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+    }
+
+    /* Reading View */
+    .reading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s ease;
+      background: rgba(11,11,11,0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .reading-overlay.active { opacity: 1; visibility: visible; }
+
+    .close-reading {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 1000;
+    }
+
+    .close-reading:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.08); }
+
+    .close-reading::before,
+    .close-reading::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 2px;
+      background: white;
+    }
+    .close-reading::before { transform: rotate(45deg); }
+    .close-reading::after { transform: rotate(-45deg); }
+
+    .prayer-card.reading-view {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: 520px !important;
+      max-width: 92vw !important;
+      height: auto !important;
+      max-height: 82vh !important;
+      z-index: 999 !important;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55) !important;
+      cursor: default !important;
+      overflow-y: auto !important;
+      animation: none !important;
+    }
+
+    .prayer-card.reading-view .prayer-content {
+      max-height: none !important;
+      font-size: 16px !important;
+      line-height: 1.7 !important;
+    }
+
+    /* Prayer Wall Instructions */
+    .prayer-instructions {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.14);
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 260px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* About */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text { font-size: 1.1rem; line-height: 1.8; color: var(--text); }
+
+    .about-image {
+      height: 300px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      background: #fff;
+    }
+
+    /* Ministries */
+    .ministries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .ministry-card {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .ministry-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+
+    .ministry-icon {
+      font-size: 3rem;
+      color: var(--brand-2);
+      margin-bottom: 1rem;
+    }
+
+    /* Sermons */
+    .sermons-container { text-align: center; }
+    .youtube-embed {
+      width: 100%;
+      max-width: 800px;
+      height: 450px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+      border: 1px solid rgba(0,0,0,0.06);
+      background: #000;
+    }
+
+    /* Events */
+    .events-container { text-align: center; }
+    .calendar-embed {
+      width: 100%;
+      max-width: 800px;
+      height: 600px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.14);
+      border: 1px solid rgba(0,0,0,0.06);
+      background: #fff;
+    }
+
+    /* Contact */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .contact-form {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .form-group { margin-bottom: 1.5rem; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .submit-button {
+      background: var(--brand-2);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .submit-button:hover {
+      background: #1B6E1B;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+    }
+
+    .contact-info { color: var(--text); }
+    .contact-info h3 { color: var(--ink); margin-bottom: 0.75rem; }
+
+    /* Giving */
+    .giving-container {
+      text-align: center;
+      background: #F7F7F7;
+      border: 1px solid var(--border);
+      padding: 3rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    .giving-button {
+      display: inline-block;
+      padding: 1.2rem 2.5rem;
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+    }
+
+    .giving-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu { display: flex; }
+      .logo { font-size: 4vw; }
+
+      #prayer-wall { display: none; } /* your existing behavior */
+
+      .hero-content h1 { font-size: 2rem; }
+
+      .about-content,
+      .contact-container { grid-template-columns: 1fr; }
+
+      .youtube-embed,
+      .calendar-embed { height: 300px; }
+
+      section { padding: 2rem 1rem; }
+
+      .prayer-control-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin: 2rem auto;
+        max-width: 100%;
+      }
+
+      .prayer-wall-container { height: 70vh; }
+      .prayer-card { width: 220px; padding: 15px; }
+      .prayer-instructions { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Greater Hurst Chapel AME Church</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#ministries">Ministries</a></li>
+        <li><a href="#prayer-wall">Prayer Wall</a></li>
+        <li><a href="#sermons">Sermons</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#giving">Giving</a></li>
+      </ul>
+      <div class="mobile-menu" aria-label="Open menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Welcome to Greater Hurst Chapel AME Church</h1>
+      <p>God Our Father, Christ Our Redeemer, the Holy Spirit Our Comforter, Humankind Our Family.</p>
+      <a href="#prayer-wall" class="cta-button">🙏 Visit Our 3D Prayer Wall</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>Greater Hurst Chapel AME Church has been serving our community for over 50 years, providing a welcoming space for worship, growth, and service. We believe in creating an environment where everyone can experience God's love and find their purpose.</p>
+        <br />
+        <p>Our mission is to love God, love people, and make disciples. We strive to be a beacon of hope in our community, offering support, guidance, and fellowship to all who seek it.</p>
+        <br />
+        <p>Join us every Sunday at 9:00 AM and 11:00 AM for inspiring worship services, and throughout the week for various ministries and community activities.</p>
+      </div>
+      <div class="about-image">
+        <img
+          style="width: 100%; height: 100%; object-fit: cover;"
+          src="https://scontent-lga3-3.xx.fbcdn.net/v/t39.30808-6/594966543_1282114167282256_4317593493483366063_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=fMPEOojnVIUQ7kNvwH_JtSh&_nc_oc=Adnxdpjjh4JgnpDPb6jMJq7Fk3bzN1XT4fD5FM6yhHU1cFLJ4x1luwDNIlBaGqBiXig&_nc_zt=23&_nc_ht=scontent-lga3-3.xx&_nc_gid=dB34fwGg1lx87H63KL4JWQ&oh=00_AflcO3hozccjUj05QbV_-F28wdje1yMvFxU52hvJMiC8dw&oe=694FF086"
+          alt="Greater Hurst Chapel AME Church"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Ministries -->
+  <section id="ministries">
+    <h2 class="section-title">Our Ministries</h2>
+    <div class="ministries-grid">
+      <div class="ministry-card">
+        <div class="ministry-icon">👨‍👩‍👧‍👦</div>
+        <h3>Family Ministry</h3>
+        <p>Strengthening families through biblical teaching, support groups, and family-focused events.</p>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-icon">🌟</div>
+        <h3>Youth Ministry</h3>
+        <p>Empowering young people to grow in faith through dynamic programs, mentoring, and community service.</p>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-icon">📚</div>
+        <h3>Bible Study</h3>
+        <p>Deepen your understanding of Scripture through small group studies and discussion forums.</p>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-icon">🤝</div>
+        <h3>Community Outreach</h3>
+        <p>Serving our local community through food drives, clothing donations, and volunteer programs.</p>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-icon">🎵</div>
+        <h3>Worship Ministry</h3>
+        <p>Leading our congregation in meaningful worship through music, arts, and creative expression.</p>
+      </div>
+      <div class="ministry-card">
+        <div class="ministry-icon">💝</div>
+        <h3>Prayer Ministry</h3>
+        <p>Supporting our church family through intercessory prayer, prayer groups, and spiritual guidance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prayer Wall -->
+  <section id="prayer-wall" class="prayer-wall-section">
+    <div class="prayer-wall-container">
+      <div class="prayer-particles" id="prayerParticles"></div>
+
+      <div class="prayer-cards" id="prayerCards">
+        <!-- Sample Prayer Cards -->
+        <div
+          class="prayer-card health"
+          style="transform: translate3d(200px, 100px, -100px) rotateY(15deg);"
+          data-original-transform="translate3d(200px, 100px, -100px) rotateY(15deg)"
+        >
+          <div class="prayer-header">
+            <span class="prayer-category">Health</span>
+            <span class="prayer-date">Dec 23, 2025</span>
+          </div>
+          <div class="prayer-content">
+            Please pray for my mother who is undergoing surgery tomorrow. She needs strength and healing.
+          </div>
+          <div class="prayer-author">- Sarah M.</div>
+          <div class="prayer-actions">
+            <button class="pray-button" onclick="prayFor(this)">🙏 Pray</button>
+            <span class="pray-count">12 people praying</span>
+          </div>
+        </div>
+
+        <div
+          class="prayer-card family"
+          style="transform: translate3d(500px, 350px, 50px) rotateY(-20deg);"
+          data-original-transform="translate3d(500px, 350px, 50px) rotateY(-20deg)"
+        >
+          <div class="prayer-header">
+            <span class="prayer-category">Family</span>
+            <span class="prayer-date">Dec 22, 2025</span>
+          </div>
+          <div class="prayer-content">
+            Asking for prayers for my teenage son who is struggling with his faith and making right choices.
+          </div>
+          <div class="prayer-author">- Anonymous</div>
+          <div class="prayer-actions">
+            <button class="pray-button" onclick="prayFor(this)">🙏 Pray</button>
+            <span class="pray-count">8 people praying</span>
+          </div>
+        </div>
+
+        <div
+          class="prayer-card praise"
+          style="transform: translate3d(100px, 400px, -50px) rotateY(45deg);"
+          data-original-transform="translate3d(100px, 400px, -50px) rotateY(45deg)"
+        >
+          <div class="prayer-header">
+            <span class="prayer-category">Praise</span>
+            <span class="prayer-date">Dec 21, 2025</span>
+          </div>
+          <div class="prayer-content">
+            Praise God! My husband got the job he's been praying for. Thank you for all your prayers!
+          </div>
+          <div class="prayer-author">- Jennifer L.</div>
+          <div class="prayer-actions">
+            <button class="pray-button" onclick="prayFor(this)">🙏 Praise</button>
+            <span class="pray-count">25 people rejoicing</span>
+          </div>
+        </div>
+
+        <div
+          class="prayer-card community"
+          style="transform: translate3d(600px, 150px, -200px) rotateY(-30deg);"
+          data-original-transform="translate3d(600px, 150px, -200px) rotateY(-30deg)"
+        >
+          <div class="prayer-header">
+            <span class="prayer-category">Community</span>
+            <span class="prayer-date">Dec 20, 2025</span>
+          </div>
+          <div class="prayer-content">
+            Praying for our church leadership as they make important decisions about our future ministry direction.
+          </div>
+          <div class="prayer-author">- Mike R.</div>
+          <div class="prayer-actions">
+            <button class="pray-button" onclick="prayFor(this)">🙏 Pray</button>
+            <span class="pray-count">15 people praying</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prayer Wall Control Panel -->
+      <div class="prayer-control-panel">
+        <h3>🙏 Submit Prayer</h3>
+        <form id="prayerForm">
+          <div class="prayer-form-group">
+            <label for="prayerCategory">Category</label>
+            <select id="prayerCategory" required>
+              <option value="">Select Category</option>
+              <option value="health">Health</option>
+              <option value="family">Family</option>
+              <option value="community">Community</option>
+              <option value="praise">Praise Report</option>
+            </select>
+          </div>
+
+          <div class="prayer-form-group">
+            <label for="prayerContent">Your Prayer Request</label>
+            <textarea id="prayerContent" rows="3" placeholder="Share your prayer request..." required></textarea>
+          </div>
+
+          <div class="prayer-form-group">
+            <label for="prayerAuthor">Your Name (optional)</label>
+            <input type="text" id="prayerAuthor" placeholder="Anonymous if left blank" />
+          </div>
+
+          <button type="submit" class="submit-prayer-btn">Submit Prayer Request</button>
+        </form>
+      </div>
+
+      <!-- Prayer Wall Instructions -->
+      <div class="prayer-instructions">
+        <strong>How to Use:</strong><br />
+        • Click and drag to rotate the prayer wall<br />
+        • Hover over cards to enlarge them<br />
+        • Click "Pray" to show support<br />
+        • Click a card to read full request
+      </div>
+    </div>
+
+    <!-- Reading View Overlay -->
+    <div class="reading-overlay" id="readingOverlay">
+      <div class="close-reading" onclick="exitReadingView()"></div>
+    </div>
+  </section>
+
+  <!-- Sermons -->
+  <section id="sermons">
+    <h2 class="section-title">Recent Sermons</h2>
+    <div class="sermons-container">
+      <div class="youtube-embed">
+        <iframe
+          src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2FGHCAME%2Fvideos%2F1186226980314362%2F&show_text=false"
+          width="100%"
+          height="100%"
+          style="border:none;overflow:hidden"
+          scrolling="no"
+          frameborder="0"
+          allowfullscreen="true"
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        ></iframe>
+      </div>
+      <p style="margin-top: 2rem; color: var(--muted);">
+        Watch our latest sermons and subscribe to our channel for weekly updates.
+      </p>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events">
+    <h2 class="section-title">Upcoming Events</h2>
+    <div class="events-container">
+      <div class="calendar-embed">
+        <iframe
+          src="https://calendar.google.com/calendar/embed?src=yourchurch@gmail.com&ctz=America%2FNew_York"
+          style="border: 0"
+          width="100%"
+          height="100%"
+          frameborder="0"
+          scrolling="no"
+        ></iframe>
+      </div>
+      <p style="margin-top: 2rem; color: var(--muted);">
+        Stay updated with our church calendar for all upcoming events and activities.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-container">
+      <div class="contact-form">
+        <form>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="submit-button">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p><strong>Address:</strong><br />2730 N Links Ave<br />Sarasota, FL 34234</p>
+        <br />
+        <p><strong>Phone:</strong><br />(941) 355-6033</p>
+        <br />
+        <p><strong>Email:</strong><br />info@ghcame.org</p>
+        <br />
+        <p><strong>Service Times:</strong><br />
+          Sunday: 9:00 AM &amp; 11:00 AM<br />
+          Wednesday: 7:00 PM (Bible Study)
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Giving -->
+  <section id="giving">
+    <h2 class="section-title">Support Our Mission</h2>
+    <div class="giving-container">
+      <h3 style="color: var(--ink);">Your generosity makes a difference</h3>
+      <p style="color: var(--text); max-width: 750px; margin: 0.75rem auto 0;">
+        Help us continue our mission of spreading God's love and serving our community. Every contribution matters.
+      </p>
+      <br />
+      <a href="https://your-giving-platform.com" class="giving-button" target="_blank" rel="noreferrer">Give Online Securely</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Greater Hurst Chapel AME Church. All rights reserved. | Made with ❤️ for our church family</p>
+  </footer>
+
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+
+    function toggleMenu() {
+      const isOpen = navLinks.style.display === 'flex';
+      navLinks.style.display = isOpen ? 'none' : 'flex';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '100%';
+      navLinks.style.left = '0';
+      navLinks.style.width = '100%';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.background = 'white';
+      navLinks.style.padding = '1rem';
+      navLinks.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+      navLinks.style.borderBottom = '1px solid rgba(0,0,0,0.06)';
+    }
+
+    mobileMenu.addEventListener('click', toggleMenu);
+    mobileMenu.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') toggleMenu();
+    });
+
+    // Prayer Wall Particles
+    function createPrayerParticles() {
+      const particlesContainer = document.getElementById('prayerParticles');
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'prayer-particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Pray button
+    function prayFor(button) {
+      const countElement = button.nextElementSibling;
+      const match = countElement.textContent.match(/\d+/);
+      let count = match ? parseInt(match[0], 10) : 0;
+      count++;
+      countElement.textContent = count + ' people praying';
+      button.style.background = 'linear-gradient(45deg, var(--ame-forest-green), #1B6E1B)';
+      button.textContent = '🙏 Prayed';
+      button.disabled = true;
+      button.style.opacity = '0.95';
+      button.style.cursor = 'default';
+    }
+
+    // Prayer form submission
+    document.getElementById('prayerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const category = document.getElementById('prayerCategory').value;
+      const content = document.getElementById('prayerContent').value.trim();
+      const author = (document.getElementById('prayerAuthor').value || 'Anonymous').trim();
+
+      if (!category || !content) return;
+
+      const newCard = document.createElement('div');
+      newCard.className = `prayer-card ${category}`;
+
+      const x = Math.random() * 600;
+      const y = Math.random() * 400;
+      const z = Math.random() * 200 - 100;
+      const r = Math.random() * 60 - 30;
+
+      const transformValue = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${r}deg)`;
+      newCard.style.transform = transformValue;
+      newCard.dataset.originalTransform = transformValue;
+
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      const prettyCategory = category.charAt(0).toUpperCase() + category.slice(1);
+
+      newCard.innerHTML = `
+        <div class="prayer-header">
+          <span class="prayer-category">${prettyCategory}</span>
+          <span class="prayer-date">${today}</span>
+        </div>
+        <div class="prayer-content">${escapeHtml(content)}</div>
+        <div class="prayer-author">- ${escapeHtml(author)}</div>
+        <div class="prayer-actions">
+          <button class="pray-button" onclick="prayFor(this)">🙏 Pray</button>
+          <span class="pray-count">0 people praying</span>
+        </div>
+      `;
+
+      document.getElementById('prayerCards').appendChild(newCard);
+
+      // click handler for reading view
+      newCard.addEventListener('click', function(ev) {
+        if (!ev.target.classList.contains('pray-button') && !this.classList.contains('reading-view')) {
+          enterReadingView(this);
+        }
+      });
+
+      this.reset();
+      alert('Your prayer request has been submitted and added to the wall. God bless you!');
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Mouse interaction for 3D prayer wall
+    let prayerMouseX = 0;
+    let prayerMouseY = 0;
+    let prayerTargetRotationX = 0;
+    let prayerTargetRotationY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      if (e.target.closest('.prayer-wall-section')) {
+        prayerMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        prayerMouseY = (e.clientY / window.innerHeight) * 2 - 1;
+        prayerTargetRotationY = prayerMouseX * 15;
+        prayerTargetRotationX = -prayerMouseY * 10;
+      }
+    });
+
+    function animatePrayerWall() {
+      const prayerCards = document.getElementById('prayerCards');
+      if (prayerCards) {
+        // Keep it stable: set base transform from animation + add subtle rotation offsets
+        const base = prayerCards.dataset.baseTransform || '';
+        prayerCards.style.transform = `${base} rotateX(${prayerTargetRotationX * 0.05}deg) rotateY(${prayerTargetRotationY * 0.05}deg)`;
+      }
+      requestAnimationFrame(animatePrayerWall);
+    }
+
+    // Capture the initial computed transform so we don't keep appending strings forever
+    window.addEventListener('load', () => {
+      const prayerCards = document.getElementById('prayerCards');
+      if (prayerCards) prayerCards.dataset.baseTransform = '';
+    });
+
+    // Contact form submission
+    document.querySelector('#contact form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      e.target.reset();
+    });
+
+    // Reading View
+    let currentReadingCard = null;
+
+    function enterReadingView(card) {
+      if (card.classList.contains('reading-view')) return;
+      currentReadingCard = card;
+
+      document.getElementById('readingOverlay').classList.add('active');
+
+      // Ensure original transform is stored cleanly
+      if (!card.dataset.originalTransform) {
+        card.dataset.originalTransform = card.style.transform || '';
+      }
+
+      card.classList.add('reading-view');
+
+      document.addEventListener('keydown', handleEscapeKey);
+    }
+
+    function exitReadingView() {
+      if (!currentReadingCard) return;
+
+      currentReadingCard.classList.remove('reading-view');
+      currentReadingCard.style.transform = currentReadingCard.dataset.originalTransform || '';
+
+      document.getElementById('readingOverlay').classList.remove('active');
+      document.removeEventListener('keydown', handleEscapeKey);
+
+      currentReadingCard = null;
+    }
+
+    function handleEscapeKey(e) {
+      if (e.key === 'Escape') exitReadingView();
+    }
+
+    document.getElementById('readingOverlay').addEventListener('click', function(e) {
+      if (e.target === this) exitReadingView();
+    });
+
+    // Add click handlers to existing prayer cards
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.prayer-card');
+      cards.forEach(card => {
+        // Ensure dataset is clean even if markup changes
+        if (!card.dataset.originalTransform) {
+          card.dataset.originalTransform = card.style.transform || '';
+        }
+
+        card.addEventListener('click', function(e) {
+          if (!e.target.classList.contains('pray-button') && !this.classList.contains('reading-view')) {
+            enterReadingView(this);
+          }
+        });
+      });
+    });
+
+    // Init
+    createPrayerParticles();
+    animatePrayerWall();
+  </script>
+</body>
+</html>
